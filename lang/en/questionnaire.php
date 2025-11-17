@@ -197,6 +197,7 @@ $string['event_response_deleted'] = 'Individual Response deleted';
 $string['event_resumed'] = 'Attempt resumed';
 $string['event_saved'] = 'Responses saved';
 $string['event_submitted'] = 'Responses submitted';
+$string['excludeeditables'] = 'Editable responses not being shown';
 $string['feedback'] = 'Feedback';
 $string['feedback_help'] = 'Feedback Help';
 $string['feedback_link'] = 'mod/questionnaire/personality_test#Editing_Questionnaire_Feedback_Messages';
