@@ -2853,9 +2853,10 @@ class questionnaire {
      * @param bool $pdf
      * @param string $currentgroupid
      * @param string $sort
+     * @param bool excludeeditables
      * @return string|void
      */
-    public function survey_results($rid = '', $uid=false, $pdf = false, $currentgroupid='', $sort='') {
+    public function survey_results($rid = '', $uid=false, $pdf = false, $currentgroupid='', $sort='', $excludeeditables = false) {
         global $SESSION, $DB;
 
         $SESSION->questionnaire->noresponses = false;
@@ -3002,7 +3003,11 @@ class questionnaire {
                     $this->renderer->container(format_text(file_rewrite_pluginfile_urls($question->content, 'pluginfile.php',
                         $question->context->id, 'mod_questionnaire', 'question', $question->id),
                         FORMAT_HTML, ['noclean' => true]), 'qn-question'));
-                $this->page->add_to_page('responses', $this->renderer->results_output($question, $rids, $sort, $anonymous));
+                if ($excludeeditables && (($question->type_id == QUESTEXT) || ($question->type_id == QUESESSAY))) {
+                    $this->page->add_to_page('responses', get_string('excludeeditables', 'mod_questionnaire'));
+                } else {
+                    $this->page->add_to_page('responses', $this->renderer->results_output($question, $rids, $sort, $anonymous));
+                }
                 $this->page->add_to_page('responses', $this->renderer->container_end()); // End qn-content.
                 $this->page->add_to_page('responses', $this->renderer->container_end()); // End qn-container.
             }
